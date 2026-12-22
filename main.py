@@ -3,8 +3,7 @@ import random
 import time
 import tweepy
 from config import api
-from pytz import timezone
-from datetime import datetime
+from datetime import datetime, timezone
 
 
 #داله الأذكار
@@ -20,7 +19,7 @@ def select_random_prayer(data):
     morning = ["02", "03", "04", "05"]
     night = ["15", "16", "17", "18"]
     types = list(data.keys())
-    now_utc = datetime.now(timezone('UTC'))
+    now_utc = datetime.now(timezone.utc)
     time = now_utc.strftime("%H")
     day = now_utc.strftime("%A")
     if time in morning:
