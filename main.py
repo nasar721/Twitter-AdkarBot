@@ -2,7 +2,6 @@ import json
 import random
 import time
 import tweepy
-from config import api
 from datetime import datetime, timezone
 
 
@@ -44,7 +43,9 @@ def tweet_prayer(api, prayer):
     print(f"تم التغريد\nالتغريدة : {fulltweet}\nانتظار نصف ساعة...")
 
 #الداله الرئيسية
-def main():    
+def main():
+    from config import api
+
     while True:
         try:
             prayer = select_random_prayer(load_prayers())
